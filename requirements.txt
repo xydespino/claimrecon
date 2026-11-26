@@ -1,0 +1,5 @@
+# Python packages. Also needs system packages: tesseract-ocr, poppler-utils
+pdfplumber>=0.10
+pytesseract>=0.3.10
+Pillow>=10.0
+reportlab>=4.0
