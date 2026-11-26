@@ -165,6 +165,14 @@ run, reconciles, triages, and writes a digest for the billing team.
   assumptions, and a 3-page layout. The measures reproduce `data/report.md` exactly.
 - **Business case**: a one-page proposal for a 6-week shadow-mode pilot, with scenarios.
 
+### See it running
+
+n8n runs the pipeline on a schedule, reads the summary, and emails the billing team their to-do list:
+
+![n8n workflow](docs/screenshots/05_n8n_workflow.png)
+
+![Daily digest email](docs/screenshots/06_digest_email.png)
+
 ## Statuses
 
 | Status | Meaning | Default action |
@@ -221,8 +229,6 @@ powerbi/                  dashboard build guide (model, DAX, pages)
   correct payment. Two are real misses involving duplicate payments on statements that dropped a line.
 - **Scanned PDFs are text-only.** Sending page images to a vision model would likely extract better,
   but redacting PHI inside images needs OCR bounding boxes and masking first. Not done yet.
-- **n8n workflow not import-tested.** Its wiring and JavaScript were checked against real output,
-  but n8n couldn't be installed in the build environment. Import it once and fix any node-version prompts.
 - **Formats are simplified.** The RA layout is my own, loosely based on provincial remittance files,
   not the official MOH specification. Fee codes and explanatory codes are illustrative.
 
